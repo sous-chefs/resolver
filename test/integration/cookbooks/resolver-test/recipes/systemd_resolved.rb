@@ -1,6 +1,6 @@
-apt_update
-
 # frozen_string_literal: true
+
+apt_update
 
 resolver_systemd_resolved_config '/etc/systemd/resolved.conf' do
   dns ['1.1.1.1', '1.0.0.1', '2606:4700:4700::1111', '2606:4700:4700::1001']
