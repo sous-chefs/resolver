@@ -25,6 +25,10 @@ Introduced: v3.0.0
 | `options`              | Hash          | `nil`                            | Additional options to add to the resolver configuration file                    |
 | `atomic_update`        | true, false   | `true`                           | Allow to Ran atomic file update (Could be used when updating inside a container |
 
+Nameservers, search domains and sort lists accept arrays or comma-separated strings. The resource trims surrounding whitespace and drops blank entries without changing order. The six-domain and 256-character checks apply when the detected glibc version is older than 2.26.
+
+For `options`, use `true` or `nil` for a bare flag and `false` to omit it. Numeric values, including zero, render as `name:value`.
+
 ## Examples
 
 ```ruby

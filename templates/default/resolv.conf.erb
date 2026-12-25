@@ -15,6 +15,7 @@ sortlist <%= @sortlist.join(' ') %>
 <% @nameservers.each do |nameserver| -%>
 nameserver <%= nameserver %>
 <% end %>
-<% unless nil_or_empty?(@options) -%>
-options<% @options.each do |option, value| -%> <%= option %><% unless nil_or_empty?(value) %>:<%= value %><% end %><% end -%>
+<% enabled_options = (@options || {}).reject { |_, value| value == false } -%>
+<% unless enabled_options.empty? -%>
+options<% enabled_options.each do |option, value| -%> <%= option %><% unless value == true || nil_or_empty?(value) %>:<%= value %><% end %><% end %>
 <% end -%>
