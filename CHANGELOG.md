@@ -2,6 +2,13 @@
 
 This file is used to list changes made in each version of the resolver cookbook.
 
+## [4.4.0](https://github.com/sous-chefs/resolver/compare/v4.3.0...v4.4.0) (2026-12-26)
+
+
+### Features
+
+* normalise resolver lists and support Boolean options ([#104](https://github.com/sous-chefs/resolver/issues/104)) ([8582f3b](https://github.com/sous-chefs/resolver/commit/8582f3b7ba0cfb4e2995bd9391ee12202a3aa525))
+
 ## [4.3.0](https://github.com/sous-chefs/resolver/compare/v4.2.4...v4.3.0) (2026-04-14)
 
 
