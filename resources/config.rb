@@ -47,7 +47,7 @@ property :mode, String,
           description: 'Generated file mode'
 
 property :nameservers, [String, Array],
-          coerce: proc { |p| p.is_a?(String) ? p.split(',') : p },
+          coerce: proc { |p| resolver_list(p) },
           required: true,
           description: 'The DNS servers to configure for system name resolution'
 
@@ -55,19 +55,11 @@ property :domain, String,
           description: 'The DNS domain name for the host'
 
 property :search, [String, Array],
-          coerce: proc { |p| p.is_a?(String) ? p.split(',') : p },
-          description: 'The DNS domain search list for the host',
-          callbacks: {
-            'with glibc < 2.26 the number of search domains are limited to 6' => lambda { |p|
-              p.count <= 6 || (node['languages']['c']['glibc']['version'].to_f >= 2.26)
-            },
-            'with glibc < 2.26 the total length of the search list is limited to 256 character' => lambda { |p|
-              p.join(' ').length <= 256 || (node['languages']['c']['glibc']['version'].to_f >= 2.26)
-            },
-          }
+          coerce: proc { |p| resolver_search_list(p) },
+          description: 'The DNS domain search list for the host'
 
 property :sortlist, [String, Array],
-          coerce: proc { |p| p.is_a?(Array) ? p : [p] },
+          coerce: proc { |p| resolver_list(p) },
           description: 'The DNS sort list for the host'
 
 property :options, Hash,
