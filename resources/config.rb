@@ -73,8 +73,20 @@ property :override_system_configuration, [true, false],
           default: lazy { resolver_override_default(config_file) },
           description: 'Override the system DNS configuration, for use with NetworkManager/resolvconf/systemd-resolved'
 
+property :manage_network_manager, [true, false],
+          default: lazy { config_file == RESOLVER_RESOLV_CONF_DEFAULT && override_system_configuration },
+          description: 'Manage the NetworkManager DNS override on Linux'
+
+property :manage_directory, [true, false],
+          default: false,
+          description: 'Create missing resolver parent directories'
+
+property :backup, [Integer, false],
+          callbacks: { 'must be non-negative or false' => ->(value) { value == false || value >= 0 } },
+          description: 'Number of resolver file backups to retain'
+
 action :set do
-  if new_resource.override_system_configuration
+  if node['os'] == 'linux' && new_resource.manage_network_manager
     directory '/etc/NetworkManager/conf.d' do
       recursive true
     end
@@ -91,6 +103,12 @@ action :set do
     end if ::Dir.exist?('/etc/NetworkManager')
   end
 
+  if new_resource.manage_directory
+    directory ::File.dirname(new_resource.config_file) do
+      recursive true
+    end
+  end
+
   template new_resource.config_file do
     cookbook new_resource.cookbook
     source new_resource.template
@@ -103,6 +121,7 @@ action :set do
     manage_symlink_source !new_resource.override_system_configuration
 
     atomic_update new_resource.atomic_update
+    backup new_resource.backup unless new_resource.backup.nil?
 
     variables(
       nameservers: new_resource.nameservers,
